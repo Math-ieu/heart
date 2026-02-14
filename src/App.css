@@ -80,6 +80,9 @@ body {
   height: auto;
   max-width: 800px;
   margin: 0 auto;
+  aspect-ratio: 1;
+  min-height: 280px;
+  max-height: 600px;
 }
 
 .controls {
@@ -136,6 +139,7 @@ body {
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.1);
   outline: none;
+  appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
 }
@@ -210,27 +214,170 @@ body {
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  body {
+    padding: 15px;
+    align-items: flex-start;
+    padding-top: 30px;
+  }
+
   .title {
     font-size: 2rem;
     margin-bottom: 20px;
+    letter-spacing: 1px;
   }
 
-  .canvas-wrapper,
+  .canvas-wrapper {
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+  }
+
   .controls {
     padding: 20px;
+    border-radius: 15px;
+  }
+
+  #heartCanvas {
+    min-height: 300px;
   }
 
   .equation {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .slider-container {
+    margin-bottom: 30px;
   }
 
   .slider-container label {
     flex-direction: column;
     gap: 10px;
     align-items: flex-start;
+    font-size: 1rem;
   }
 
   .k-value {
     align-self: flex-end;
+    font-size: 1.1rem;
+    padding: 6px 18px;
+    min-width: 90px;
+  }
+
+  .slider {
+    height: 10px;
+  }
+
+  .slider::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  .slider::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  .gauge {
+    max-width: 250px;
+  }
+
+  .gauge-text {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+    padding-top: 20px;
+  }
+
+  .title {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+  }
+
+  .canvas-wrapper {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  .controls {
+    padding: 15px;
+  }
+
+  #heartCanvas {
+    min-height: 280px;
+  }
+
+  .equation {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+  }
+
+  .slider-container {
+    margin-bottom: 25px;
+  }
+
+  .slider-container label {
+    font-size: 0.9rem;
+  }
+
+  .k-value {
+    font-size: 1rem;
+    padding: 5px 15px;
+    min-width: 80px;
+  }
+
+  .slider {
+    height: 12px;
+  }
+
+  .slider::-webkit-slider-thumb {
+    width: 32px;
+    height: 32px;
+  }
+
+  .slider::-moz-range-thumb {
+    width: 32px;
+    height: 32px;
+  }
+
+  .range-labels {
+    font-size: 0.85rem;
+    margin-top: 10px;
+  }
+
+  .gauge-container {
+    margin-top: 15px;
+  }
+
+  .gauge {
+    max-width: 200px;
+  }
+
+  .gauge-text {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .equation {
+    font-size: 0.85rem;
+  }
+
+  #heartCanvas {
+    min-height: 250px;
+  }
+
+  .canvas-wrapper,
+  .controls {
+    padding: 12px;
   }
 }
